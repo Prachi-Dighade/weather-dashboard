@@ -1,0 +1,207 @@
+/* ---------------------------------
+   GLOBAL RESET
+-----------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+
+  transition: background 1.2s ease-in-out, color 0.5s ease-in-out;
+}
+
+/* ---------------------------------
+   BODY TEXT COLORS
+-----------------------------------*/
+.text-dark {
+  color: #1b1b1b !important;   /* Black text */
+}
+
+.text-light {
+  color: #ffffff !important;   /* White text */
+}
+
+/* ---------------------------------
+   CARD TEXT COLOR MODES
+-----------------------------------*/
+
+/* Light backgrounds → black text */
+.card-dark-text * {
+  color: #1a1a1a !important;
+  font-weight: 600;
+}
+
+/* Dark backgrounds → white text */
+.card-light-text * {
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+/* ---------------------------------
+   CONTAINER & TITLE
+-----------------------------------*/
+.container {
+  width: 380px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+
+/* ---------------------------------
+   SEARCH BOX
+-----------------------------------*/
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0,0,0,0.25);
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ffd369;
+  color: #000;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.search-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ---------------------------------
+   WEATHER CARD
+-----------------------------------*/
+.weather-card {
+  margin-top: 25px;
+  padding: 26px;
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1.5px solid rgba(0, 0, 0, 0.15);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.hidden {
+  display: none;
+}
+
+.weather-icon {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 6px 0;
+  font-size: 18px;
+}
+
+.details {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-around;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* ---------------------------------
+   ANIMATIONS
+-----------------------------------*/
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------------------------------
+   BACKGROUNDS
+-----------------------------------*/
+.bg-clear {
+  background: linear-gradient(135deg, #ffe29f, #ffa99f, #ff719a);
+}
+
+.bg-rain {
+  background: linear-gradient(135deg, #3b5b92, #4c6fa6, #263b63);
+}
+
+.bg-clouds {
+  background: linear-gradient(135deg, #d7e1ec, #bcccdc, #e2e8f0);
+}
+
+.bg-haze {
+  background: linear-gradient(135deg, #eef2f5, #d6dee6, #c3cbd3);
+}
+
+/* ---------------------------------
+   ANIMATED CLOUD OVERLAY
+-----------------------------------*/
+.bg-clouds::before,
+.bg-haze::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 180%;
+  height: 100%;
+  background: url("https://i.imgur.com/0HqdSjr.png");
+  opacity: 0.22;
+  animation: cloudsDrift 35s linear infinite;
+}
+
+.bg-rain::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  background: url("https://i.imgur.com/0HqdSjr.png");
+  opacity: 0.18;
+  animation: cloudsDrift 40s linear infinite;
+}
+
+@keyframes cloudsDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-30%); }
+}
